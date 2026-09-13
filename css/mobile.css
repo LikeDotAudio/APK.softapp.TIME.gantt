@@ -1,0 +1,20 @@
+/* Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub */
+/* MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root. */
+/* Hide navigator and other non-essential elements for mobile view */
+#gantt-navigator,
+.zoom-controls,
+.col-toggles {
+    display: none !important;
+}
+
+/* 
+  We will also hide the WBS columns that are not needed.
+*/
+.c-color,
+.c-dep,
+.c-prog,
+.c-start,
+.c-end,
+.c-dur {
+    display: none !important;
+}

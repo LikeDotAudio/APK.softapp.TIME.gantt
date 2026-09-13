@@ -1,0 +1,678 @@
+{
+  "project": "Classic Car Restoration & Assembly",
+  "baseDate": "2026-05-01",
+  "roots": [
+    {
+      "RootID": "1",
+      "name": "The Body and Chassis (The Shell)",
+      "progress": 25,
+      "type": "summary",
+      "color": "#ff0000",
+      "parents": [
+        {
+          "ParentID": "1.1",
+          "name": "Main Body Shell",
+          "progress": 50,
+          "duration": 10,
+          "color": "#ff0000",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "1.1.1",
+              "name": "Sub-process 1 for Main Body Shell",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "1.2",
+          "name": "Chassis/Frame",
+          "progress": 80,
+          "duration": 5,
+          "color": "#ff0000",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "1.2.1",
+              "name": "Sub-process 1 for Chassis/Frame",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "1.3",
+          "name": "Exterior Panels",
+          "progress": 10,
+          "duration": 15,
+          "color": "#ff0000",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "1.3.1",
+              "name": "Sub-process 1 for Exterior Panels",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "1.4",
+          "name": "Bumpers and Valances",
+          "progress": 0,
+          "duration": 3,
+          "color": "#ff0000",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "1.4.1",
+              "name": "Sub-process 1 for Bumpers and Valances",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "1.5",
+          "name": "Glass and Seals",
+          "progress": 0,
+          "duration": 4,
+          "color": "#ff0000",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "1.5.1",
+              "name": "Sub-process 1 for Glass and Seals",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "1.6",
+          "name": "Grilles and Trim",
+          "progress": 0,
+          "duration": 6,
+          "color": "#ff0000",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "1.6.1",
+              "name": "Sub-process 1 for Grilles and Trim",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "2",
+      "name": "The Powertrain (The Muscle)",
+      "progress": 0,
+      "type": "summary",
+      "color": "#ff9800",
+      "parents": [
+        {
+          "ParentID": "2.1",
+          "name": "Engine Block Assembly",
+          "progress": 0,
+          "duration": 12,
+          "color": "#ff9800",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "2.1.1",
+              "name": "Sub-process 1 for Engine Block Assembly",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "2.2",
+          "name": "Induction System",
+          "progress": 0,
+          "duration": 4,
+          "color": "#ff9800",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "2.2.1",
+              "name": "Sub-process 1 for Induction System",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "2.3",
+          "name": "Fuel System",
+          "progress": 0,
+          "duration": 6,
+          "color": "#ff9800",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "2.3.1",
+              "name": "Sub-process 1 for Fuel System",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "2.4",
+          "name": "Exhaust System",
+          "progress": 0,
+          "duration": 5,
+          "color": "#ff9800",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "2.4.1",
+              "name": "Sub-process 1 for Exhaust System",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "2.5",
+          "name": "Cooling System",
+          "progress": 0,
+          "duration": 5,
+          "color": "#ff9800",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "2.5.1",
+              "name": "Sub-process 1 for Cooling System",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "2.6",
+          "name": "Transmission/Drivetrain",
+          "progress": 0,
+          "duration": 8,
+          "color": "#ff9800",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "2.6.1",
+              "name": "Sub-process 1 for Transmission/Drivetrain",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "3",
+      "name": "Suspension and Steering",
+      "progress": 0,
+      "type": "summary",
+      "color": "#ffff00",
+      "parents": [
+        {
+          "ParentID": "3.1",
+          "name": "Front Suspension",
+          "progress": 0,
+          "duration": 7,
+          "color": "#ffff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "3.1.1",
+              "name": "Sub-process 1 for Front Suspension",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "3.2",
+          "name": "Rear Suspension",
+          "progress": 0,
+          "duration": 5,
+          "color": "#ffff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "3.2.1",
+              "name": "Sub-process 1 for Rear Suspension",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "3.3",
+          "name": "Shocks and Struts",
+          "progress": 0,
+          "duration": 3,
+          "color": "#ffff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "3.3.1",
+              "name": "Sub-process 1 for Shocks and Struts",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "3.4",
+          "name": "Steering Gear",
+          "progress": 0,
+          "duration": 6,
+          "color": "#ffff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "3.4.1",
+              "name": "Sub-process 1 for Steering Gear",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "3.5",
+          "name": "Rear End",
+          "progress": 0,
+          "duration": 5,
+          "color": "#ffff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "3.5.1",
+              "name": "Sub-process 1 for Rear End",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "4",
+      "name": "Braking System",
+      "progress": 0,
+      "type": "summary",
+      "color": "#00ff00",
+      "parents": [
+        {
+          "ParentID": "4.1",
+          "name": "Master Cylinder",
+          "progress": 0,
+          "duration": 2,
+          "color": "#00ff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "4.1.1",
+              "name": "Sub-process 1 for Master Cylinder",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "4.2",
+          "name": "Brake Lines",
+          "progress": 0,
+          "duration": 8,
+          "color": "#00ff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "4.2.1",
+              "name": "Sub-process 1 for Brake Lines",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "4.3",
+          "name": "Front Brakes",
+          "progress": 0,
+          "duration": 5,
+          "color": "#00ff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "4.3.1",
+              "name": "Sub-process 1 for Front Brakes",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "4.4",
+          "name": "Rear Brakes",
+          "progress": 0,
+          "duration": 5,
+          "color": "#00ff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "4.4.1",
+              "name": "Sub-process 1 for Rear Brakes",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "4.5",
+          "name": "Parking Brake",
+          "progress": 0,
+          "duration": 3,
+          "color": "#00ff00",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "4.5.1",
+              "name": "Sub-process 1 for Parking Brake",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "5",
+      "name": "Electrical and Wiring",
+      "progress": 0,
+      "type": "summary",
+      "color": "#2196f3",
+      "parents": [
+        {
+          "ParentID": "5.1",
+          "name": "Wiring Harnesses",
+          "progress": 0,
+          "duration": 15,
+          "color": "#2196f3",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "5.1.1",
+              "name": "Sub-process 1 for Wiring Harnesses",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "5.2",
+          "name": "Battery and Cables",
+          "progress": 0,
+          "duration": 2,
+          "color": "#2196f3",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "5.2.1",
+              "name": "Sub-process 1 for Battery and Cables",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "5.3",
+          "name": "Charging System",
+          "progress": 0,
+          "duration": 3,
+          "color": "#2196f3",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "5.3.1",
+              "name": "Sub-process 1 for Charging System",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "5.4",
+          "name": "Ignition System",
+          "progress": 0,
+          "duration": 4,
+          "color": "#2196f3",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "5.4.1",
+              "name": "Sub-process 1 for Ignition System",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "5.5",
+          "name": "Lighting",
+          "progress": 0,
+          "duration": 6,
+          "color": "#2196f3",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "5.5.1",
+              "name": "Sub-process 1 for Lighting",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "6",
+      "name": "The Interior",
+      "progress": 0,
+      "type": "summary",
+      "color": "#9c27b0",
+      "parents": [
+        {
+          "ParentID": "6.1",
+          "name": "Dashboard",
+          "progress": 0,
+          "duration": 10,
+          "color": "#9c27b0",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "6.1.1",
+              "name": "Sub-process 1 for Dashboard",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "6.2",
+          "name": "Seating",
+          "progress": 0,
+          "duration": 5,
+          "color": "#9c27b0",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "6.2.1",
+              "name": "Sub-process 1 for Seating",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "6.3",
+          "name": "Upholstery",
+          "progress": 0,
+          "duration": 12,
+          "color": "#9c27b0",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "6.3.1",
+              "name": "Sub-process 1 for Upholstery",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "6.4",
+          "name": "HVAC",
+          "progress": 0,
+          "duration": 7,
+          "color": "#9c27b0",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "6.4.1",
+              "name": "Sub-process 1 for HVAC",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "6.5",
+          "name": "Safety",
+          "progress": 0,
+          "duration": 3,
+          "color": "#9c27b0",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "6.5.1",
+              "name": "Sub-process 1 for Safety",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "7",
+      "name": "Wheels and Tires",
+      "progress": 0,
+      "type": "summary",
+      "color": "#ffffff",
+      "parents": [
+        {
+          "ParentID": "7.1",
+          "name": "Rims",
+          "progress": 0,
+          "duration": 2,
+          "color": "#ffffff",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "7.1.1",
+              "name": "Sub-process 1 for Rims",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "7.2",
+          "name": "Tires",
+          "progress": 0,
+          "duration": 1,
+          "color": "#ffffff",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "7.2.1",
+              "name": "Sub-process 1 for Tires",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "7.3",
+          "name": "Lug Nuts",
+          "progress": 0,
+          "duration": 1,
+          "color": "#ffffff",
+          "type": "summary",
+          "children": [
+            {
+              "CHILDID": "7.3.1",
+              "name": "Sub-process 1 for Lug Nuts",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "name": "Project Start",
+      "date": "2026-05-01"
+    },
+    {
+      "name": "Rolling Chassis Complete",
+      "date": "2026-06-15"
+    },
+    {
+      "name": "First Engine Start",
+      "date": "2026-08-01"
+    }
+  ]
+}

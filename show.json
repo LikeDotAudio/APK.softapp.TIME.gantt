@@ -1,0 +1,431 @@
+{
+  "project": "The Nightly — studio show",
+  "baseDate": "2026-09-01",
+  "narrative": "the-nightly",
+  "note": "A show, written the way a show is actually planned: the run happens 300 times, the crew and the gear are declared once and referenced, and the cue stack inside one night is cued in milliseconds. Everything here is read by APK:OS/TimeLine/plan.",
+  "places": [
+    {
+      "id": "studio-b",
+      "name": "Studio B",
+      "kind": "room",
+      "address": "2nd floor, east"
+    },
+    {
+      "id": "cr1",
+      "name": "Control Room 1",
+      "kind": "room",
+      "address": "2nd floor, east"
+    },
+    {
+      "id": "mcr",
+      "name": "Master Control",
+      "kind": "room"
+    },
+    {
+      "id": "dock",
+      "name": "Loading dock",
+      "kind": "dock"
+    },
+    {
+      "id": "shop",
+      "name": "The shop",
+      "kind": "shop"
+    }
+  ],
+  "resources": [
+    {
+      "id": "a1",
+      "name": "A1 — front of house",
+      "role": "A1",
+      "color": "#f4902c"
+    },
+    {
+      "id": "a2",
+      "name": "A2 — stage",
+      "role": "A2",
+      "color": "#e0a45c"
+    },
+    {
+      "id": "td",
+      "name": "Technical director",
+      "role": "TD",
+      "color": "#6fb1ff"
+    },
+    {
+      "id": "eic",
+      "name": "Engineer in charge",
+      "role": "EIC",
+      "color": "#9d7fe8"
+    },
+    {
+      "id": "cam",
+      "name": "Camera ops (×3)",
+      "role": "CAM",
+      "color": "#5fbf8f"
+    },
+    {
+      "id": "prod",
+      "name": "Producer",
+      "role": "PROD",
+      "color": "#d46a8a"
+    }
+  ],
+  "tools": [
+    {
+      "id": "cl5",
+      "name": "Yamaha CL5",
+      "qty": 1,
+      "kind": "console"
+    },
+    {
+      "id": "rio",
+      "name": "Rio 3224-D2",
+      "qty": 2,
+      "kind": "stagebox"
+    },
+    {
+      "id": "dante",
+      "name": "Dante network",
+      "qty": 1,
+      "kind": "network"
+    },
+    {
+      "id": "rf",
+      "name": "RF rack — 8ch",
+      "qty": 1,
+      "kind": "rf"
+    },
+    {
+      "id": "comms",
+      "name": "Comms — 12 belt",
+      "qty": 1,
+      "kind": "comms"
+    },
+    {
+      "id": "cams",
+      "name": "Cameras",
+      "qty": 3,
+      "kind": "camera"
+    },
+    {
+      "id": "meter",
+      "name": "APK loudness meter",
+      "qty": 1,
+      "kind": "measurement"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "nightly",
+      "type": "session",
+      "name": "The Nightly — on air",
+      "place": "studio-b",
+      "resources": [
+        "a1",
+        "td",
+        "eic",
+        "prod"
+      ],
+      "tools": [
+        "cl5",
+        "dante",
+        "comms"
+      ],
+      "color": "#f4902c",
+      "start": "2026-09-01T19:00:00",
+      "duration": 0.0625,
+      "repeat": {
+        "every": "day",
+        "interval": 1,
+        "count": 300,
+        "skip": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "parents": [
+        {
+          "name": "Doors / studio lock",
+          "type": "event",
+          "start": "2026-09-01T19:00:00",
+          "duration": 0,
+          "progress": 100,
+          "resources": [
+            "a2"
+          ],
+          "color": "#e0a45c"
+        },
+        {
+          "name": "Comms check — all positions",
+          "start": "2026-09-01T19:02:00",
+          "duration": 0.002777778,
+          "tools": [
+            "comms"
+          ],
+          "resources": [
+            "a2",
+            "td"
+          ],
+          "color": "#e0a45c"
+        },
+        {
+          "name": "RF sweep + battery swap",
+          "start": "2026-09-01T19:06:00",
+          "duration": 0.004166667,
+          "tools": [
+            "rf"
+          ],
+          "resources": [
+            "a2"
+          ],
+          "color": "#e0a45c"
+        },
+        {
+          "name": "Cue stack — top of show",
+          "type": "summary",
+          "color": "#6fb1ff",
+          "resources": [
+            "a1"
+          ],
+          "place": "cr1",
+          "children": [
+            {
+              "name": "Bed under — fade in",
+              "type": "event",
+              "start": "2026-09-01T19:29:58.000",
+              "ms": 1500
+            },
+            {
+              "name": "Titles roll",
+              "type": "event",
+              "start": "2026-09-01T19:29:59.500",
+              "ms": 400
+            },
+            {
+              "name": "Mic 1 open",
+              "type": "event",
+              "start": "2026-09-01T19:30:00.000",
+              "ms": 120
+            },
+            {
+              "name": "Bed out — under dialogue",
+              "type": "event",
+              "start": "2026-09-01T19:30:00.400",
+              "ms": 2200
+            }
+          ]
+        },
+        {
+          "name": "Segment A — interview",
+          "start": "2026-09-01T19:31:00",
+          "duration": 0.0125,
+          "resources": [
+            "a1",
+            "cam"
+          ],
+          "tools": [
+            "cams"
+          ],
+          "color": "#6fb1ff"
+        },
+        {
+          "name": "Break — loudness check",
+          "start": "2026-09-01T19:49:00",
+          "duration": 0.002083333,
+          "tools": [
+            "meter"
+          ],
+          "resources": [
+            "a1"
+          ],
+          "place": "mcr",
+          "color": "#9d7fe8"
+        },
+        {
+          "name": "Segment B — panel",
+          "start": "2026-09-01T19:52:00",
+          "duration": 0.020833333,
+          "resources": [
+            "a1",
+            "a2",
+            "cam"
+          ],
+          "tools": [
+            "cams",
+            "rf"
+          ],
+          "color": "#6fb1ff"
+        },
+        {
+          "name": "Off air",
+          "type": "event",
+          "start": "2026-09-01T20:30:00",
+          "duration": 0,
+          "color": "#f4902c"
+        }
+      ]
+    },
+    {
+      "id": "weekly-maint",
+      "type": "session",
+      "name": "Weekly maintenance window",
+      "place": "cr1",
+      "resources": [
+        "eic"
+      ],
+      "color": "#9d7fe8",
+      "start": "2026-09-07T09:00:00",
+      "duration": 0.125,
+      "repeat": {
+        "every": "week",
+        "interval": 1,
+        "count": 43,
+        "days": [
+          "mon"
+        ]
+      },
+      "parents": [
+        {
+          "name": "Firmware + Dante clock audit",
+          "start": "2026-09-07T09:00:00",
+          "duration": 0.0625,
+          "tools": [
+            "dante"
+          ],
+          "resources": [
+            "eic"
+          ]
+        },
+        {
+          "name": "Console scene backup",
+          "start": "2026-09-07T10:30:00",
+          "duration": 0.020833333,
+          "tools": [
+            "cl5"
+          ],
+          "resources": [
+            "eic"
+          ]
+        }
+      ]
+    }
+  ],
+  "roots": [
+    {
+      "RootID": "1",
+      "name": "Build — before night one",
+      "type": "summary",
+      "color": "#5fbf8f",
+      "place": "shop",
+      "resources": [
+        "eic"
+      ],
+      "parents": [
+        {
+          "name": "Gear pull + prep",
+          "start": "2026-08-24",
+          "duration": 3,
+          "progress": 100,
+          "tools": [
+            "cl5",
+            "rio",
+            "rf",
+            "comms",
+            "cams"
+          ]
+        },
+        {
+          "name": "Load in",
+          "start": "2026-08-27",
+          "duration": 1,
+          "progress": 100,
+          "place": "dock",
+          "resources": [
+            "a2",
+            "cam"
+          ]
+        },
+        {
+          "name": "Patch + Dante commissioning",
+          "duration": 2,
+          "progress": 80,
+          "place": "cr1",
+          "tools": [
+            "dante",
+            "rio"
+          ],
+          "resources": [
+            "a1",
+            "eic"
+          ]
+        },
+        {
+          "name": "Rehearsal",
+          "duration": 2,
+          "progress": 20,
+          "place": "studio-b",
+          "resources": [
+            "a1",
+            "a2",
+            "td",
+            "cam",
+            "prod"
+          ]
+        }
+      ]
+    },
+    {
+      "RootID": "2",
+      "name": "Run — the season",
+      "type": "summary",
+      "color": "#f4902c",
+      "parents": [
+        {
+          "name": "Season 1 on air",
+          "start": "2026-09-01",
+          "duration": 300,
+          "progress": 0,
+          "place": "studio-b"
+        }
+      ]
+    },
+    {
+      "RootID": "3",
+      "name": "Strike",
+      "type": "summary",
+      "color": "#d46a8a",
+      "parents": [
+        {
+          "name": "Strike + load out",
+          "start": "2027-06-28",
+          "duration": 2,
+          "place": "dock",
+          "resources": [
+            "a2",
+            "cam",
+            "eic"
+          ],
+          "tools": [
+            "cl5",
+            "rio",
+            "rf",
+            "comms",
+            "cams"
+          ]
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "name": "night-one",
+      "date": "2026-09-01T19:00:00",
+      "note": "First show."
+    },
+    {
+      "name": "night-100",
+      "date": "2026-12-12T19:00:00",
+      "note": "One hundred."
+    }
+  ]
+}

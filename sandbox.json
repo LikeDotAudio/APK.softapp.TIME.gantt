@@ -1,0 +1,49 @@
+{
+  "project": "Sandbox — rehearse a phase ordering here",
+  "baseDate": "2026-08-30",
+  "roots": [
+    {
+      "RootID": "1",
+      "name": "Sandbox — nothing downstream quotes this project",
+      "progress": 0,
+      "type": "summary",
+      "color": "#4a9eff",
+      "parents": [
+        {
+          "ParentID": "1.1",
+          "name": "Move these bars. Wreck it. Reload to start over.",
+          "progress": 0,
+          "duration": 5,
+          "type": "summary",
+          "color": "#4a9eff",
+          "children": [
+            {
+              "CHILDID": "1.1.1",
+              "name": "File ▸ Fork to sandbox copies the open project in here",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            },
+            {
+              "CHILDID": "1.1.2",
+              "name": "The taskbar strip and the TimeLine display ignore this window",
+              "progress": 0,
+              "type": "summary",
+              "siblings": []
+            }
+          ]
+        },
+        {
+          "ParentID": "1.2",
+          "name": "Promoting a rehearsal into the record is PLAN-30.06, not Save",
+          "progress": 0,
+          "duration": 5,
+          "type": "summary",
+          "color": "#4a9eff",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "milestones": []
+}

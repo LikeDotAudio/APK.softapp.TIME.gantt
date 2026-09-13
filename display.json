@@ -1,0 +1,18 @@
+{
+  "id": "TIME-GANTT",
+  "name": "GANTT",
+  "icon": "📊",
+  "entry": "index.html",
+  "tech": "web",
+  "group": "Big Picture",
+  "subGroup": "02 · Plan",
+  "kind": "web",
+  "class": "execution",
+  "stage": "02",
+  "role": "execution",
+  "description": "EXECUTION: PLAN — the hierarchical WBS this repository plans itself in. Roots hold parents hold children hold siblings; the grid on the left and the bars on the right are the same tree. The project it has open is the project the TimeLine display and the taskbar strip are quoting.",
+  "topic": "APK.audio/Gui/Display/TimeLine",
+  "feeds": [
+    "APK:OS/Planning"
+  ]
+}
