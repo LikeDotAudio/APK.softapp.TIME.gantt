@@ -60,7 +60,7 @@ export function persistState(force = false) {
    because a project without one is not a broken project — it is one whose
    narrative has not been written. An unreadable narrative is reported by
    PROJECTS, on the card that names it. */
-const NARRATIVE_DIR = '../Narratives/';
+const NARRATIVE_DIR = '../TIME.Narratives/';
 
 export function reflectNarrative(project) {
     if (!el.activeFilename) return;
