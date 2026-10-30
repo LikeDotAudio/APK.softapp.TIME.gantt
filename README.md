@@ -68,6 +68,9 @@ Under any other static server the app works, but File › Save cannot PUT. There
 
 ---
 
+## 📚 Wiki
+The depth lives in the wiki: [Documentation/README.md](Documentation/README.md) — principles, architecture, delivery.
+
 ## 🛣 Plans
 Plans live only in the monorepo roadmap: `Documentation/🛣Roadmap/roadmap.htm`.
 
