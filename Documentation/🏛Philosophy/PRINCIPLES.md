@@ -38,5 +38,3 @@ monorepo's `Documentation/🏛Philosophy/`; this page names what this app keeps.
   (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`) writes into the `apkaudio_os-gantt` volume, not into
   this repository. Rule 3 holds under `server.py` (or an OS API run from a checkout), not in the
   containers.
-- **The `putToServer` comment says Save writes `APK.audio.json`**; that file is the one Save
-  refuses (rule 4).

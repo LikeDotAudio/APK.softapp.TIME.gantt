@@ -80,8 +80,12 @@ export function downloadFile(content, fileName, contentType) {
 /* Save back to the file the GANTT is serving. The pickers above hand you a
    copy — a download in ~/Downloads, or wherever you last pointed the dialog —
    which is why edits never showed up in the repository. This one PUTs the
-   project to the server that served it, so `APK.audio.json` on disk is the
-   file that changed and git has something to commit.
+   project to the server that served it, so the served `<name>.json` (say
+   `sandbox.json`) is the file that changed and git has something to commit.
+   Not `APK.audio.json`: that one is generated, and save.js refuses it before
+   it gets here. Only the GANTT's own server.py writes into this folder; in the
+   containers web-static answers no PUT and the OS API writes into its
+   `apkaudio_os-gantt` volume, which is not the repository.
 
    `name` is a file name, never a path: the server refuses anything else. */
 export async function putToServer(name, content) {
