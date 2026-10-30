@@ -13,4 +13,4 @@ Is `TIME.gantt` deployed? Written by `.apk.scripts/smoke.py` from the module's o
 
 Re-run: `python3 .apk.scripts/smoke.py PODS/POD.THIN/Softapps/TIME/TIME.gantt`
 
-<!-- smoke:sig 89fea972b3ff since 2026-10-30 12:51 EDT -->
+<!-- smoke:sig f3900e863139 since 2026-10-30 12:51 EDT -->
