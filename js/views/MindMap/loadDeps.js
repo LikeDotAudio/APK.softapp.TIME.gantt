@@ -10,10 +10,12 @@
 
 const REACTFLOW_CSS = 'https://unpkg.com/reactflow@11.10.3/dist/style.css';
 
+// Exact versions, all three: `react@18` floated to whatever 18.x unpkg served
+// today, under a ReactFlow pinned to 11.10.3 that was tested against one of them.
 // Order matters: react -> react-dom -> reactflow (each depends on the prior global).
 const SCRIPTS = [
-    'https://unpkg.com/react@18/umd/react.production.min.js',
-    'https://unpkg.com/react-dom@18/umd/react-dom.production.min.js',
+    'https://unpkg.com/react@18.3.1/umd/react.production.min.js',
+    'https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js',
     'https://unpkg.com/reactflow@11.10.3/dist/umd/index.js'
 ];
 

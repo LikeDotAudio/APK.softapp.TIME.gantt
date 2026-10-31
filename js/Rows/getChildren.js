@@ -7,6 +7,7 @@
  */
 
 import { log } from "./../utils/logger.js";
+import { P } from '../utils/format.js';
 
 /**
  * Extracts the children array from a task.
@@ -18,16 +19,7 @@ import { log } from "./../utils/logger.js";
 export function getChildren(taskObject) { 
     log("getChildren", "Retrieving children collection", { task: taskObject });
     
-    if (!taskObject) {
-        return null;
-    }
-    
-    // Attempt to return the first non-null children-like property found
-    return (
-        taskObject.roots || 
-        taskObject.parents || 
-        taskObject.children || 
-        taskObject.siblings || 
-        null
-    );
+    /* The published reader rule (project-format.js), so this app and every
+       consumer of its files walk the tree the same way. */
+    return P.childrenOf(taskObject);
 }

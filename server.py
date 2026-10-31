@@ -15,12 +15,17 @@ import http.server
 import json
 import os
 import re
-import subprocess
 import tempfile
 import urllib.parse
 import webbrowser
 
 PORT = 8080
+
+# Loopback unless told otherwise. This server accepts PUT of any project file
+# with no authentication, so on a bench LAN binding every interface let anyone
+# on the wire overwrite the plans in this checkout. `--host 0.0.0.0` (or
+# GANTT_HOST) opts in to sharing it, deliberately.
+HOST = os.environ.get('GANTT_HOST', '127.0.0.1')
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
 # A project is a file name in this folder, never a path. Same rule the client
@@ -103,18 +108,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return self._reply(200, {'saved': name, 'bytes': len(raw)})
 
 
-def kill_port(port):
-    try:
-        # Try to kill process using the port (Linux/macOS)
-        subprocess.run(["fuser", "-k", f"{port}/tcp"], capture_output=True)
-    except Exception:
-        pass
-
-def get_server(start_port=8080, max_attempts=100):
+def get_server(start_port=8080, max_attempts=100, host=HOST):
     http.server.ThreadingHTTPServer.allow_reuse_address = True
     for port in range(start_port, start_port + max_attempts):
         try:
-            httpd = http.server.ThreadingHTTPServer(("", port), Handler)
+            httpd = http.server.ThreadingHTTPServer((host, port), Handler)
             return httpd, port
         except OSError as e:
             if e.errno == 98: # Address already in use
@@ -122,17 +120,24 @@ def get_server(start_port=8080, max_attempts=100):
             raise
     raise RuntimeError(f"Could not find an available port starting from {start_port}")
 
-def run():
+def run(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description='Serve the GANTT and accept PUT of project files.')
+    parser.add_argument('--host', default=HOST, help='interface to bind (default %(default)s)')
+    parser.add_argument('--port', type=int, default=PORT)
+    parser.add_argument('--no-browser', action='store_true')
+    args = parser.parse_args(argv)
     try:
-        httpd, port = get_server(PORT)
+        httpd, port = get_server(args.port, host=args.host)
     except Exception as e:
         print(f"Failed to start server: {e}")
         return
 
     # Attempt to open the browser automatically
-    webbrowser.open(f"http://localhost:{port}")
-    
-    print(f"Server started at http://localhost:{port}")
+    if not args.no_browser:
+        webbrowser.open(f"http://localhost:{port}")
+
+    print(f"Server started at http://{args.host}:{port}")
     print("Press Ctrl+C to stop the server.")
     try:
         httpd.serve_forever()

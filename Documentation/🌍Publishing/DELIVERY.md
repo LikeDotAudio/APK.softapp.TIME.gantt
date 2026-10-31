@@ -1,6 +1,8 @@
 # TIME.gantt delivery
 
-Static files plus an optional Python server. No build, no dependencies, no tests.
+Static files plus an optional Python server. No build, no dependencies. `npm test` (node ≥ 22 and
+python3 with `jsonschema`, nothing to install) checks `projects.json`, runs the node unit tests and
+validates every project against `project.schema.json`.
 
 - **Repository:** https://github.com/LikeDotAudio/APK.softapp.TIME.gantt, a submodule of APK.audio
   at `PODS/POD.THIN/Softapps/TIME/TIME.gantt`.
@@ -20,5 +22,17 @@ Static files plus an optional Python server. No build, no dependencies, no tests
   gitignored here, so it ships only in an image built from a checkout where it was generated.
 - **After an edit:** `up-stack.sh WEB.Frontend-Assets`
   (`PODS/POD.manager/MANAGER.Docktor/K8/up-stack.sh`), commit here, bump the pointer in APK.audio.
-- **Not automated:** tests (none), CI (none), publishing a public site (none).
+- **Not automated:** CI (none — run `npm test` before pushing, as the monorepo's check lanes do by
+  hand), publishing a public site (none).
 - **Smoke:** [SMOKE.md](../🧩Manual%20and%20Artifacts/SMOKE.md), written by `.apk.scripts/smoke.py`.
+
+## Delivered from the 2026-10-30 audit
+
+- **Versioned project format + one shared reader** — `project.schema.json` (`$id project.schema.v1.json`, `formatVersion` 1) and `project-format.js` (`globalThis.APKGanttProject`: `LEVELS`, `childrenOf`, `walk`, `countTasks`, `validate`/`readProject`, `stamp`). The GANTT's own `getChildren`, `validator` and saves use it; saves stamp `formatVersion`; a newer version is refused with a named reason; tracked projects stamped v1. MANAGEMENT.Projects now loads it instead of its own `childrenOf`/`countTasks`. The OS TimeLine strip (root `OS/`, part of the APK:OS shell) has a handoff to load the same file, and the root generator a handoff to stamp `formatVersion`. Verified: `npm test` (tests/format.test.js, tests/check_schema.py runs jsonschema Draft 2020-12 over every project) and the page loaded headless in Chrome on `show.json` with its narrative tooltip.
+- **One published open-project contract instead of a shared key** — `gantt_project_path` / `gantt_autosave_<name>` are spelled only in `project-format.js` (`readSelection`, `writeSelection`, `hasAutosave`, `readAutosave`, `writeAutosave`, `dropAutosave`); `projectKind.claimShellProject`, `persistence.js`, `state.js` and `forkToSandbox.js` go through it. Discarding unsaved edits is now the GANTT's own act: `index.html?project=<f>&discard=autosave` asks first, then drops it (`discardIfAsked`), which fixes PROJECTS deleting another app's unsaved work unseen. Transport kept as same-origin localStorage by design (static site has no bus) — reason in PRINCIPLES rule 5. Verified: tests/format.test.js selection/autosave/discard cases.
+- **Unit tests** — `npm test`: tree ops (indent/outdent, move into self refused, id de-dup, waterfall flatten), `validateProjectData`, ISO week, CSV round trip. The CSV conversion moved into pure `js/file/csv.js`; the round-trip test found and this fixes the import splitter dropping escaped quotes (`""`). 19 node tests + schema check pass.
+- **`projects.json` index for static hosts** — written by `tools/projects-index.js`, `--check` in `npm test`; lets MANAGEMENT.Projects drop its hard-coded project list.
+- **React pinned** — `js/views/MindMap/loadDeps.js` loads `react@18.3.1` / `react-dom@18.3.1` beside `reactflow@11.10.3`.
+- **`server.py` on loopback** — binds 127.0.0.1 unless `--host` / `GANTT_HOST`; adds `--port`, `--no-browser`; dead `kill_port` and the `subprocess` import removed. Verified: `python3 -m py_compile server.py`.
+- **Narratives location is one tunable** — `NARRATIVES_DIR` in `project-format.js`, overridable per page with `<meta name="apk-narratives-dir">`, used through `narrativeUrl()` by the GANTT and PROJECTS; no consumer spells `../TIME.Narratives/` any more.
+- **One `getWeekNumber`** — `js/timeline/getWeekNumber.js` removed; `renderAxis.js` imports `js/Rows/getWeekNumber.js`; pinned by tests/tree.test.js.

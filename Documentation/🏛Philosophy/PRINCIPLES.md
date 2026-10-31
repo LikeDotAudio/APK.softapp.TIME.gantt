@@ -21,9 +21,20 @@ monorepo's `Documentation/🏛Philosophy/`; this page names what this app keeps.
    `.apk.scripts/build_timeline_project.py`, gitignored, and listed in `GENERATED_PROJECTS`
    (`js/utils/projectKind.js:33`); Save over it is refused (`js/file/save.js:25`) and the sandbox
    is where to rehearse.
-5. **The shell and the app agree on the open project.** `claimShellProject`
-   (`js/utils/projectKind.js:63`) writes `gantt_project_path`, the key the OS TimeLine display and
-   taskbar strip read; the sandbox never writes it (`mayClaimShell`, `:55`).
+5. **The shell and the app agree on the open project — through one published module.**
+   `project-format.js` owns the selection, the autosave key, the tree walk and the format version;
+   every reader (PROJECTS, the OS strip) loads that file rather than spelling a key or walking
+   `roots‖parents‖children‖siblings` itself. The sandbox never claims the shell
+   (`writeSelection` refuses it; `mayClaimShell`). Only the GANTT deletes its own autosave, and only
+   after asking (`?discard=autosave`).
+   *Why the transport is still same-origin localStorage, not a bus topic:* the published static
+   site has no server and no broker, and every reader is a window on the one origin. The contract
+   is the module and its version, not the storage; moving the transport later changes one file.
+8. **The file format is versioned.** `project.schema.json` (`formatVersion` 1) is the shape;
+   saves stamp it; a reader meeting a newer version refuses it by name; `npm test` validates every
+   project against the schema and keeps `projects.json` current.
+9. **A write server listens on loopback.** `server.py` accepts unauthenticated PUTs, so it binds
+   127.0.0.1 unless `--host`/`GANTT_HOST` opts in.
 6. **Say what failed; never look broken while working.** With no `APK.audio.json` the tracked
    `sample.json` opens (`FALLBACK_PROJECT`, `js/utils/persistence.js:154`) and the title bar names
    `BUILD_COMMAND` (`:158`); an autosave that hits the storage quota says so on the status bar.

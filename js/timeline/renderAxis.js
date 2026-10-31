@@ -9,7 +9,7 @@
 import { getSeason } from './getSeason.js';
 import { getNextSeasonStart } from './getNextSeasonStart.js';
 import { getQuarter } from './getQuarter.js';
-import { getWeekNumber } from './getWeekNumber.js';
+import { getWeekNumber } from '../Rows/getWeekNumber.js';
 import { TIME, LAYOUT } from '../core/constants.js';
 
 /**

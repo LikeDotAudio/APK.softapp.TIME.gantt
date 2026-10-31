@@ -1,0 +1,9 @@
+{
+  "name": "time-gantt",
+  "private": true,
+  "description": "No build. npm test = the projects.json index check + node unit tests of the format, tree ops and CSV round trip.",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/projects-index.js --check && node --test tests/*.test.js && python3 tests/check_schema.py"
+  }
+}

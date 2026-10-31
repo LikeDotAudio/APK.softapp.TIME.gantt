@@ -1,6 +1,7 @@
 // Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
 // MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
 import * as fs from './system.js';
+import { P } from '../utils/format.js';
 import { isGenerated, GENERATED_REASON } from '../utils/projectKind.js';
 
 /* Save, in priority order:
@@ -20,6 +21,8 @@ import { isGenerated, GENERATED_REASON } from '../utils/projectKind.js';
    corrupt the plan, it would quietly stop the band following git. Fork to the
    sandbox to plan; see js/utils/projectKind.js. */
 export async function saveFile(state, showStatus, saveFileAs) {
+    /* Every file this app writes says which format it is (project.schema.json). */
+    P.stamp(state.projectData);
     const content = JSON.stringify(state.projectData, null, 2);
 
     if (isGenerated(state.projectPath)) {
@@ -57,6 +60,7 @@ export async function saveFile(state, showStatus, saveFileAs) {
 
 export async function saveFileAs(state, el, showStatus) {
     try {
+        P.stamp(state.projectData);
         const file = await fs.saveFileAs(JSON.stringify(state.projectData, null, 2), state.projectPath || "project.json");
         if (file) {
             state.currentFileHandle = file.handle;

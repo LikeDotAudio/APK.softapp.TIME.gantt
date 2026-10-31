@@ -18,6 +18,7 @@
  * the seed a fresh window opens; the fork is what you are actually working in.
  */
 
+import { P } from '../../utils/format.js';
 import { state } from '../../core/state.js';
 import { showStatus } from '../../StatusBar/updateStatus.js';
 import { el as elements } from '../../core/elements.js';
@@ -59,8 +60,7 @@ export function forkToSandbox() {
 
     const from = state.projectPath;
     try {
-        localStorage.setItem(`gantt_autosave_${SANDBOX_PROJECT}`,
-                             JSON.stringify(state.projectData));
+        P.writeAutosave(SANDBOX_PROJECT, state.projectData);
     } catch (e) {
         /* Quota, almost always: this project plus its undo snapshots is
            megabytes. Say so on the status bar -- a silent failure here would

@@ -6,6 +6,8 @@
  * Manages the "source of truth" for the application's runtime data, separate from DOM state.
  */
 
+import { P } from '../utils/format.js';
+
 export const state = {
     /** @type {FileSystemFileHandle|null} Current file handle if using the File System Access API */
     currentFileHandle: null,
@@ -42,7 +44,7 @@ export const state = {
     currentView: 'visual',
 
     /** @type {string} Storage key for identifying auto-save slots in localStorage */
-    projectPath: localStorage.getItem('gantt_project_path') || 'default', 
+    projectPath: P.readSelection(undefined, 'default'),
 
     /** @type {number} Counter incremented on every change to trigger periodic background saves */
     changeCount: 0, 

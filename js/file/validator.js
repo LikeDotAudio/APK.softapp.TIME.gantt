@@ -1,7 +1,11 @@
 // Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
 // MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
+import { P } from '../utils/format.js';
+
 /**
- * Validates the project data. If duplicate IDs are found, it automatically 
+ * Validates the project data against the published v1 format
+ * (project.schema.json, rules in project-format.js) and refuses a file whose
+ * `formatVersion` is newer than this build reads, with the reason. If duplicate IDs are found, it automatically 
  * re-indexes them to ensure they are sequential and unique within their group.
  * 
  * @param {Object} projectData 
@@ -13,12 +17,8 @@ export function validateProjectData(projectData) {
         
         const usedIds = new Set();
         tasks.forEach((task, index) => {
-            let idKey;
-            if (depth === 0) idKey = 'RootID';
-            else if (depth === 1) idKey = 'ParentID';
-            else if (depth === 2) idKey = 'CHILDID';
-            else if (depth === 3) idKey = 'siblingID';
-            else idKey = 'id';
+            const level = P.LEVELS[depth];
+            const idKey = level ? level.idKey : 'id';
 
             let newId = (index + 1).toString();
             
@@ -26,17 +26,13 @@ export function validateProjectData(projectData) {
             task[idKey] = newId;
             
             // Recursively re-index children
-            let childrenKey;
-            if (depth === 0) childrenKey = 'parents';
-            else if (depth === 1) childrenKey = 'children';
-            else if (depth === 2) childrenKey = 'siblings';
-            
-            if (childrenKey && task[childrenKey]) {
-                reindexTasks(task[childrenKey], depth + 1);
-            }
+            const kids = P.childrenOf(task);
+            if (kids) reindexTasks(kids, depth + 1);
         });
     }
 
+    const errors = P.validate(projectData);
+    if (errors.length) return { valid: false, message: errors[0], errors, data: projectData };
     reindexTasks(projectData.roots || []);
     return { valid: true, data: projectData };
 }

@@ -25,12 +25,16 @@ A standalone Git repository, mounted as a submodule at `PODS/POD.THIN/Softapps/T
 | `js/file/` | Load / save / CSV / validator; `system.js` `putToServer()` |
 | `js/utils/persistence.js` | Autosave, the project-loading order, the narrative tooltip |
 | `js/utils/projectKind.js` | Which projects may be written (generated vs sandbox vs document) |
-| `server.py` | Local server: static GET plus `PUT /<name>.json` |
+| `project-format.js` | **The published contract**: format version, tree walk, task count, validation, the open-project selection, autosave and discard link (`globalThis.APKGanttProject`). MANAGEMENT.Projects and the OS TimeLine strip load this file instead of re-implementing it |
+| `project.schema.json` | The versioned project-file schema (`formatVersion` 1) |
+| `projects.json` | Index of the project files here, for hosts with no folder listing; written by `node tools/projects-index.js`, checked by `npm test` |
+| `tests/`, `package.json` | `npm test`: index check, node unit tests (format, tree ops, validator, CSV round trip), JSON Schema check of every project |
+| `server.py` | Local server: static GET plus `PUT /<name>.json`; binds 127.0.0.1 unless `--host`/`GANTT_HOST` says otherwise |
 | `sample.json` | Tracked fallback project (a car restoration) |
 | `show.json` | A nightly show planned once (places, resources, tools, sessions); names its narrative `the-nightly` |
 | `sandbox.json` | Tracked rehearsal project — edit freely |
 
-A project file is `{ project, baseDate, roots[], milestones[] }`, optionally with `narrative`, `note`, `places`, `resources`, `tools`, `sessions`.
+A project file is `{ formatVersion, project, baseDate, roots[], milestones[] }`, optionally with `narrative`, `note`, `places`, `resources`, `tools`, `sessions` — see [`project.schema.json`](project.schema.json). A file without `formatVersion` is v1; a reader refuses a newer version by name. Read it through `project-format.js`, never by walking the keys yourself.
 
 ### Which project opens
 1. `?project=<file>.json` in the URL (a bare file name; anything with `/` or `\` is ignored).
@@ -42,7 +46,9 @@ A project file is `{ project, baseDate, roots[], milestones[] }`, optionally wit
 * **Autosave** to `localStorage` (`gantt_autosave_<name>`), debounced after 4 changes. A quota failure is shown on the status bar.
 * **File › Save** PUTs the project to the server that served the page (`putToServer`). `server.py` accepts only a bare `<name>.json`, at most 32 MB, valid JSON; it writes via a temp file and rename, and adds a trailing newline.
 * `APK.audio.json` is generated: Save over it is disabled. `sandbox.json` never writes `gantt_project_path`, so the shell never quotes a rehearsal.
-* **Narratives**: a project with `"narrative": "<id>"` shows `../TIME.Narratives/<id>.json`'s title, summary and drawing as the tooltip on its name.
+* Every save stamps `formatVersion`.
+* **Discard on request**: `index.html?project=<file>&discard=autosave` (what PROJECTS links to) asks before dropping that project's autosave; nobody else deletes it.
+* **Narratives**: a project with `"narrative": "<id>"` shows the narrative's title, summary and drawing as the tooltip on its name. The folder is `NARRATIVES_DIR` in `project-format.js` (`../TIME.Narratives/`), overridable with `<meta name="apk-narratives-dir">`.
 
 ---
 
@@ -51,9 +57,11 @@ A project file is `{ project, baseDate, roots[], milestones[] }`, optionally wit
 * **Remote Repository**: https://github.com/LikeDotAudio/APK.softapp.TIME.gantt.git
 
 ```bash
-python3 server.py     # http://localhost:8080 (next free port up to 8179); opens a browser
+python3 server.py     # http://localhost:8080 (next free port up to 8179); opens a browser; loopback only
+python3 server.py --host 0.0.0.0   # share it on the LAN, deliberately (PUT is unauthenticated)
+npm test              # no install needed: node + python3 with jsonschema
 ```
-Under any other static server the app works, but File › Save cannot PUT. In the deployed stack (Portal-Gateway, or Storage-Portal on :8080) Save goes to the OS API's `apkaudio_os-gantt` volume and is read back from there; it is the node's copy, not a commit — committing is a desktop action, `server.py` from a checkout. There are no tests.
+Under any other static server the app works, but File › Save cannot PUT. In the deployed stack (Portal-Gateway, or Storage-Portal on :8080) Save goes to the OS API's `apkaudio_os-gantt` volume and is read back from there; it is the node's copy, not a commit — committing is a desktop action, `server.py` from a checkout.
 
 ---
 
@@ -64,7 +72,8 @@ Under any other static server the app works, but File › Save cannot PUT. In th
 * **Saves go where git can see them.** File › Save writes the served file, not a download, so edits become commits (`js/file/system.js`, `server.py` docstring).
 * **A generated file is owned by nobody.** `APK.audio.json` is not tracked and not saveable from the app; the sandbox is the place to rehearse (`js/utils/projectKind.js`).
 * **Say what failed; never look broken while working.** A missing default opens the tracked fallback and the title bar names the build command; a failed autosave says so on the status bar instead of only the console (`js/utils/persistence.js`).
-* **The shell and the app agree.** The open project is written to `gantt_project_path`, the same key the OS TimeLine display and taskbar strip read (`js/utils/projectKind.js`, `claimShellProject`).
+* **The shell and the app agree.** Which project is open is held by `project-format.js` (`writeSelection`/`readSelection`), the same code the OS TimeLine display, taskbar strip and PROJECTS run; only that file spells the storage key (`js/utils/projectKind.js`, `claimShellProject`).
+* **The format is a contract.** `project.schema.json` is versioned; `npm test` validates every project against it.
 
 ---
 
