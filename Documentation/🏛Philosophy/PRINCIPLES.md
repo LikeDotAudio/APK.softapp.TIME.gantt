@@ -44,10 +44,11 @@ monorepo's `Documentation/🏛Philosophy/`; this page names what this app keeps.
 ## Where it breaks them
 
 - **In the deployed stack a save is the node's, not the repository's** (owner decision 2026-10-30,
-  LOOSE-time-gantt-file-save-cannot). The page comes from read-only web-static, but both doors
-  route a project file to the OS API: Portal-Gateway (`PODS/POD.THIN/WEB.Traffic-Router/SRC/Caddyfile`,
-  `@gantt_saves`/`@gantt_reads`, behind the bench credential) and Storage-Portal :8080
-  (`PODS/POD.database/DATABASE.server.SQL/SRC/nginx.conf`, loopback only). Its `do_PUT`
+  LOOSE-time-gantt-file-save-cannot). The page comes from read-only web-static, but a save goes
+  to the OS API through Portal-Gateway (`PODS/POD.THIN/WEB.Traffic-Router/SRC/Caddyfile`,
+  `@overlay_writes`/`@overlay_reads`, behind the bench credential). Storage-Portal :8080
+  (`PODS/POD.database/DATABASE.server.SQL/SRC/nginx.conf`) has no credential, so it reads project
+  files from the OS API but refuses a PUT with 403 and the editor offers Save As. Its `do_PUT`
   (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`) writes into the `apkaudio_os-gantt` volume, and a GET of
   `<name>.json` is read from there first, falling back to the shipped copy — so a save survives a
   reload. Rule 3 (a commit) holds only under `server.py` run from a checkout: committing is a

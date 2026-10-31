@@ -61,7 +61,7 @@ python3 server.py     # http://localhost:8080 (next free port up to 8179); opens
 python3 server.py --host 0.0.0.0   # share it on the LAN, deliberately (PUT is unauthenticated)
 npm test              # no install needed: node + python3 with jsonschema
 ```
-Under any other static server the app works, but File › Save cannot PUT. In the deployed stack (Portal-Gateway, or Storage-Portal on :8080) Save goes to the OS API's `apkaudio_os-gantt` volume and is read back from there; it is the node's copy, not a commit — committing is a desktop action, `server.py` from a checkout.
+Under any other static server the app works, but File › Save cannot PUT. In the deployed stack Save goes through Portal-Gateway (bench credential) to the OS API's `apkaudio_os-gantt` volume and is read back from there (Storage-Portal on :8080 reads it back too, but refuses the PUT: no credential on that port, so Save falls back to Save As); it is the node's copy, not a commit — committing is a desktop action, `server.py` from a checkout.
 
 ---
 
