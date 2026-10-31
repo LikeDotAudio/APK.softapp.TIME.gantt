@@ -32,9 +32,12 @@ monorepo's `Documentation/🏛Philosophy/`; this page names what this app keeps.
 
 ## Where it breaks them
 
-- **Save has no target when the OS serves the page.** In the deployed stack the page comes from
-  the web-static nginx (`PODS/POD.THIN/WEB.Frontend-Assets/Docker/nginx.conf`, `location
-  /APK:Softapps/` is a static alias), which accepts no PUT. The OS API's own `do_PUT`
-  (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`) writes into the `apkaudio_os-gantt` volume, not into
-  this repository. Rule 3 holds under `server.py` (or an OS API run from a checkout), not in the
-  containers.
+- **In the deployed stack a save is the node's, not the repository's** (owner decision 2026-10-30,
+  LOOSE-time-gantt-file-save-cannot). The page comes from read-only web-static, but both doors
+  route a project file to the OS API: Portal-Gateway (`PODS/POD.THIN/WEB.Traffic-Router/SRC/Caddyfile`,
+  `@gantt_saves`/`@gantt_reads`, behind the bench credential) and Storage-Portal :8080
+  (`PODS/POD.database/DATABASE.server.SQL/SRC/nginx.conf`, loopback only). Its `do_PUT`
+  (`PODS/POD.THIN/WEB.OsApi/SRC/server.py`) writes into the `apkaudio_os-gantt` volume, and a GET of
+  `<name>.json` is read from there first, falling back to the shipped copy — so a save survives a
+  reload. Rule 3 (a commit) holds only under `server.py` run from a checkout: committing is a
+  desktop action, not something the containers do.

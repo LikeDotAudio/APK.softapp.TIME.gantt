@@ -53,7 +53,7 @@ A project file is `{ project, baseDate, roots[], milestones[] }`, optionally wit
 ```bash
 python3 server.py     # http://localhost:8080 (next free port up to 8179); opens a browser
 ```
-Under any other static server the app works, but File › Save cannot PUT. There are no tests.
+Under any other static server the app works, but File › Save cannot PUT. In the deployed stack (Portal-Gateway, or Storage-Portal on :8080) Save goes to the OS API's `apkaudio_os-gantt` volume and is read back from there; it is the node's copy, not a commit — committing is a desktop action, `server.py` from a checkout. There are no tests.
 
 ---
 
