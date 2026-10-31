@@ -14,6 +14,7 @@ import { getChildren } from '../Rows/getChildren.js';
 import { renderBar, renderDependencyLines } from '../progressbar/index.js';
 import { TIME, Z_INDEX, LAYOUT, COLORS } from '../core/constants.js';
 import { isFilterActive, isMatchedRow, describeFilter } from '../Search/filter.js';
+import { accentHex } from '../utils/brand.js';
 
 let memoizedLastZoomLevel = null;
 
@@ -110,7 +111,7 @@ export function renderGantt(
         const filterClassName = isFilterActive()
             ? (isMatchedRow(task.fullId) ? 'search-match-row' : 'search-context-row')
             : '';
-        const resolvedTaskColor = task.resolvedColor || COLORS.DEFAULT_TASK;
+        const resolvedTaskColor = task.resolvedColor || accentHex();
         
         const rowTopPx = LAYOUT.HEADER_HEIGHT_PX + i * LAYOUT.DEFAULT_ROW_HEIGHT_PX;
 

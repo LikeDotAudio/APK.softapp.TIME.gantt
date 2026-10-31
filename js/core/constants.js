@@ -45,8 +45,9 @@ export const LAYOUT = {
 };
 
 export const COLORS = {
-    DEFAULT_TASK: '#f4902c',
-    ACCENT: '#f4902c',
+    /* The brand accent is the token's (js/utils/brand.js); a bar with no colour
+       of its own takes accentHex() at render time. */
+    ACCENT: 'var(--apk-accent)',
     DEPENDENCY_LINE: '#ff4a4a',
     MILESTONE: '#ff4a4a',
     TODAY_LINE: '#ff4a4a'

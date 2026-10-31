@@ -36,3 +36,8 @@ validates every project against `project.schema.json`.
 - **`server.py` on loopback** — binds 127.0.0.1 unless `--host` / `GANTT_HOST`; adds `--port`, `--no-browser`; dead `kill_port` and the `subprocess` import removed. Verified: `python3 -m py_compile server.py`.
 - **Narratives location is one tunable** — `NARRATIVES_DIR` in `project-format.js`, overridable per page with `<meta name="apk-narratives-dir">`, used through `narrativeUrl()` by the GANTT and PROJECTS; no consumer spells `../TIME.Narratives/` any more.
 - **One `getWeekNumber`** — `js/timeline/getWeekNumber.js` removed; `renderAxis.js` imports `js/Rows/getWeekNumber.js`; pinned by tests/tree.test.js.
+
+### From the SDK/contracts audit (LOOSE-sdk-time-gantt)
+
+- **WS-07 Brand accent from the token** — `vendor/apk-contracts/apk-tokens.css` vendored (root `vendor_contract_web.py`, held by the `webtokens` lane) and linked first in `index.html`; every `#f4902c` / `rgba(244,144,44,…)` in `css/` and `js/` replaced by `var(--apk-accent)` / `rgba(var(--apk-accent-rgb),…)`, and canvas/SVG/contrast uses read it through `js/utils/brand.js` `accentHex()` (getComputedStyle). Verified: both greps empty; `check_brand_colour.py` ok; `vendor_contract_web.py --check` ok; `npm test` 19/19; headless Chrome renders bars with the computed token colour.
+- **WB-05 (analog) Dev server on loopback** — already delivered above (`server.py` binds 127.0.0.1 unless `--host`; `kill_port` removed).

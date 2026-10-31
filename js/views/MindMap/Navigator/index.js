@@ -19,7 +19,8 @@ const ARROW_DIRS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowR
 
 const nodeTypes = { default: CustomNode };
 
-const GLOW = '0 0 0 3px #f4902c, 0 0 20px 5px rgba(244,144,44,0.75)';
+/* Accent from the token (vendor/apk-contracts/apk-tokens.css). */
+const GLOW = '0 0 0 3px var(--apk-accent), 0 0 20px 5px rgba(var(--apk-accent-rgb), 0.75)';
 
 // Pulsing glow shown on the node you're about to drop ONTO (the future parent),
 // so re-parenting has clear live feedback before you release. Injected once.

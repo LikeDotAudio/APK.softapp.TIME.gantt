@@ -70,7 +70,7 @@ export function ContextMenu({ menu, flatTasks, isolated, onIsolate, onShowAll, o
     };
 
     // --- Add element (top actions) ---
-    const ACTION_STYLE = { ...ITEM_BASE, color: '#f4902c', fontWeight: 'bold' };
+    const ACTION_STYLE = { ...ITEM_BASE, color: 'var(--apk-accent)', fontWeight: 'bold' };
     const topActions = [];
     if (onAddChild && canAddChild) {
         topActions.push(e('div', {

@@ -1,5 +1,6 @@
 // Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
 // MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
+import { accentHex } from '../../utils/brand.js';
 /**
  * Renders established dependency lines between tasks in the Gantt chart.
  *
@@ -54,8 +55,8 @@ export function renderDependencyLines(flatTasks, svg, zoomLevel = 70) {
                 // Colors for gradient
                 // Start color = Destination (task.resolvedColor)
                 // End color = Source (sourceTask.resolvedColor)
-                const destColor = task.resolvedColor || '#f4902c';
-                const sourceColor = sourceTask.resolvedColor || '#f4902c';
+                const destColor = task.resolvedColor || accentHex();
+                const sourceColor = sourceTask.resolvedColor || accentHex();
 
                 // Create a unique gradient for this connection
                 const gradId = `grad-${task.fullId.replace(/\./g, '-')}-${task.dependency.replace(/\./g, '-')}`;

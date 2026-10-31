@@ -29,9 +29,9 @@ const LABEL_STYLE = {
 
 function buttonStyle(isActive) {
     return {
-        background: isActive ? '#f4902c' : '#2c3034',
+        background: isActive ? 'var(--apk-accent)' : '#2c3034',
         color: isActive ? '#1a1c1e' : '#cdd2d6',
-        border: '1px solid ' + (isActive ? '#f4902c' : '#3a3f44'),
+        border: '1px solid ' + (isActive ? 'var(--apk-accent)' : '#3a3f44'),
         borderRadius: '6px',
         padding: '5px 10px',
         fontSize: '12px',

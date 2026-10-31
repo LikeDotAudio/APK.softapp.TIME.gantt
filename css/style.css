@@ -8,14 +8,14 @@
 :root {
     --bg-color: #1a1c1e;
     --sidebar-color: #242629;
-    --accent-color: #f4902c;
+    --accent-color: var(--apk-accent);
     --button-color: #3e444a;
     --header-bg: #242629;
     --text-color: #e1e2e5;
     --border-color: #33363a;
     --chart-row-height: 24px;
     --chart-col-width: 60px;
-    --task-bar-color: #f4902c;
+    --task-bar-color: var(--apk-accent);
     --summary-bar-color: #ffb86c;
     
     --root-w: 24px;
@@ -381,7 +381,7 @@ button:hover { background: #4a5057; }
 }
 .col-toggles .toggle-item { display: flex; align-items: center; gap: 5px; }
 .col-toggles .fold-btn { background: #3e444a; color: #ccc; border: none; padding: 2px 8px; border-radius: 3px; cursor: pointer; font-size: 10px; font-weight: bold; }
-.col-toggles .fold-btn:hover { background: #f4902c; color: #fff; }
+.col-toggles .fold-btn:hover { background: var(--apk-accent); color: #fff; }
 .col-toggles input { cursor: pointer; }
 
 /* Printer View Styles */
@@ -467,7 +467,7 @@ button:hover { background: #4a5057; }
 }
 
 .gantt-row.search-context-row .d-cell { opacity: 0.45; }
-.gantt-row.search-match-row .c-name { background: rgba(244, 144, 44, 0.08); }
+.gantt-row.search-match-row .c-name { background: rgba(var(--apk-accent-rgb), 0.08); }
 
 .task-search-panel {
     position: fixed;

@@ -1,6 +1,7 @@
 // Part of the APK.audio project — http://APK.audio — made by Anthony Kuzub
 // MIT Licence. Free, for everyone, for ever. Full text in LICENSE at the root.
 import { getStickyWidthPx } from './getStickyWidthPx.js';
+import { accentHex } from '../utils/brand.js';
 
 export function renderNav(canvas, viewport, container, chart, flatTasks, minStr, maxStr, zoomLevel, milestones) {
     const ctx = canvas.getContext('2d');
@@ -23,6 +24,7 @@ export function renderNav(canvas, viewport, container, chart, flatTasks, minStr,
     const headerHeight = 108;
     const stickyWidthPx = getStickyWidthPx();
 
+    const accent = accentHex();   /* canvas needs a real colour, read once */
     // Draw all tasks from the data model
     flatTasks.forEach((t, i) => {
         const s = new Date(t.calculatedStart);
@@ -34,7 +36,7 @@ export function renderNav(canvas, viewport, container, chart, flatTasks, minStr,
         const barW = w * scaleX;
         const barH = 14 * scaleY; // Task bar height is 14px now
 
-        ctx.fillStyle = t.resolvedColor || '#f4902c';
+        ctx.fillStyle = t.resolvedColor || accent;
         ctx.globalAlpha = t.wbs_sibling === '-' ? 0.4 : 0.8; // Faint summary bars
         ctx.fillRect(x, y, Math.max(barW, 2), Math.max(barH, 2));
     });
