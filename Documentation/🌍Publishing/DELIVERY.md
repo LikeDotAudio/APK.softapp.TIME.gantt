@@ -42,3 +42,6 @@ validates every project against `project.schema.json`.
 
 - **WS-07 Brand accent from the token** — `vendor/apk-contracts/apk-tokens.css` vendored (root `vendor_contract_web.py`, held by the `webtokens` lane) and linked first in `index.html`; every `#f4902c` / `rgba(244,144,44,…)` in `css/` and `js/` replaced by `var(--apk-accent)` / `rgba(var(--apk-accent-rgb),…)`, and canvas/SVG/contrast uses read it through `js/utils/brand.js` `accentHex()` (getComputedStyle). Verified: both greps empty; `check_brand_colour.py` ok; `vendor_contract_web.py --check` ok; `npm test` 19/19; headless Chrome renders bars with the computed token colour.
 - **WB-05 (analog) Dev server on loopback** — already delivered above (`server.py` binds 127.0.0.1 unless `--host`; `kill_port` removed).
+
+## Releases
+- **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
