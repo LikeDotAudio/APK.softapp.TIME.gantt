@@ -550,3 +550,8 @@ button:hover { background: #4a5057; }
 .task-search-panel .tsp-filters-toggle { font-size: 10px; white-space: nowrap; }
 .task-search-panel .tsp-filters-toggle.tsp-filters-on { background: var(--accent-color); color: #fff; }
 .task-search-panel { max-width: calc(100vw - 16px); box-sizing: border-box; }
+
+/* THE ONE TABLE (ROAD-3494): the spreadsheet view's APKTables (js/views/spreadsheet.js). */
+.gantt-sheet table.apk-table { background: #1a1c1e; color: #ccc; font-size: 0.85em; }
+.gantt-sheet table.apk-table th, .gantt-sheet table.apk-table td { border: 1px solid #444; }
+.gantt-sheet table.apk-table tr.gantt-root { background: #000; color: #fff; font-weight: bold; }
