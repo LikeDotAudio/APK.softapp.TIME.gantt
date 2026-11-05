@@ -7,6 +7,7 @@ import { renderJSONView } from '../views/viewJson.js';
 import * as gantt from '../Rows/index.js';
 import { claimShellProject, reflectProjectKind, projectLabel } from './projectKind.js';
 import { P } from './format.js';
+import { tellProblem } from './problem.js';
 let saveTimer = null;
 
 // Serialize the full project and write it to localStorage. Kept out of the
@@ -26,6 +27,12 @@ function flushSave() {
            status bar reading as though the edit had been kept. */
         console.warn("Auto-save failed:", e);
         showStatus(`Auto-save FAILED (${e.name || 'error'}) — use File > Save to write ${state.projectPath} to disk`, true);
+        tellProblem(e && e.name === 'QuotaExceededError' ? 'storage_full' : 'save_failed', {
+            subject: `auto-save of ${state.projectPath}`, detail: e.message,
+            fix: [`Use File > Save (or Save As…) to write ${state.projectPath} to disk now — the edit is on screen but not kept in this browser.`,
+                'EDIT > Clear Undo History frees the space the undo snapshots take.'],
+            onRetry: () => persistState(true)
+        });
     }
 }
 
@@ -118,6 +125,11 @@ export function loadFromPath(renderCallback) {
             showStatus(`Loaded "${state.projectPath}" from local storage.`);
         } catch (e) {
             console.error("Failed to parse auto-save:", e);
+            tellProblem('bad_json', {
+                subject: `unsaved edits for ${state.projectPath}`,
+                detail: `${e.message} — the file on disk was opened instead`,
+                fix: ['The copy this browser held could not be read; nothing on disk was changed.']
+            });
             loadSampleData(renderCallback);
         }
     } else {
@@ -255,6 +267,13 @@ export function loadSampleData(renderCallback) {
                     console.warn(`Could not load ${FALLBACK_PROJECT} either:`, fallbackErr);
                     el.activeFilename.innerText =
                         `📊 Gan't Do It: no project — tried ${DEFAULT_PROJECT} and ${FALLBACK_PROJECT}; run ${BUILD_COMMAND}`;
+                    tellProblem(/HTTP 404/.test(String(fallbackErr && fallbackErr.message)) ? 'http_not_found' : fallbackErr, {
+                        subject: 'opening a project',
+                        detail: `tried ${DEFAULT_PROJECT} and ${FALLBACK_PROJECT}: ${fallbackErr && fallbackErr.message}`,
+                        fix: [`Build the default project: ${BUILD_COMMAND}`,
+                            'Or open one with FILE > Open File, or start a new one with FILE > New File.'],
+                        onRetry: () => loadSampleData(renderCallback)
+                    });
                     renderCallback();
                 });
         });

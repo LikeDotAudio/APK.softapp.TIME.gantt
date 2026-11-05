@@ -8,8 +8,10 @@ import { render } from './core/render.js';
 import { setupMobile } from './Mobile/setup.js';
 import { getViewFromUrl } from './Menu/View/setView.js';
 import { setupSearchShortcut } from './Search/panel.js';
+import { tellProblem, describeGantt } from './utils/problem.js';
 
 export function initializeApp() {
+    describeGantt();
     try {
         setupMobile();
         initAppAPI();
@@ -28,5 +30,6 @@ export function initializeApp() {
     } catch (err) {
 
         console.error("Initialization error:", err);
+        tellProblem(err, { subject: "Gan't Do It start-up", onRetry: () => window.location.reload() });
     }
 }

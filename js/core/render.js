@@ -10,6 +10,7 @@ import { renderMindMap } from '../views/MindMap/index.js';
 import { ensureMindMapDeps } from '../views/MindMap/loadDeps.js';
 import { log } from '../utils/logger.js';
 import { hasTextQuery } from '../Search/filter.js';
+import { tellProblem } from '../utils/problem.js';
 
 // Web worker reference for offloading expensive layout calculations.
 let workerRef = null;
@@ -62,5 +63,6 @@ export function render(updateFlat = true) {
     } catch (err) {
         console.error("Render error:", err);
         showStatus("Render error: " + err.message, true);
+        tellProblem(err, { subject: 'drawing the chart', fix: ['Undo the last change (Ctrl+Z) — it may be what the chart cannot draw.'], onRetry: () => render() });
     }
 }

@@ -3,6 +3,7 @@
 import * as fs from './system.js';
 import { P } from '../utils/format.js';
 import { isGenerated, GENERATED_REASON } from '../utils/projectKind.js';
+import { tellProblem } from '../utils/problem.js';
 
 /* Save, in priority order:
      1. a File System Access handle, if Open/Save As gave us one;
@@ -37,6 +38,11 @@ export async function saveFile(state, showStatus, saveFileAs) {
         } catch (err) {
             console.error(err);
             showStatus("Failed to save: " + err.message, true);
+            tellProblem(err && err.name === 'NotAllowedError' ? 'permission_denied' : 'save_failed', {
+                subject: state.projectPath, detail: err.message,
+                fix: ['Use File > Save As… to write it somewhere you can write to; your edits are still on screen and auto-saved in this browser.'],
+                onRetry: () => saveFile(state, showStatus, saveFileAs)
+            });
         }
         return;
     }
@@ -70,5 +76,10 @@ export async function saveFileAs(state, el, showStatus) {
     } catch (err) {
         console.error(err);
         showStatus(err.message, true);
+        tellProblem(err && err.name === 'NotAllowedError' ? 'permission_denied' : 'save_failed', {
+            subject: 'Save As…', detail: err.message,
+            fix: ['Pick another folder (Downloads always works); your edits are still on screen.'],
+            onRetry: () => saveFileAs(state, el, showStatus)
+        });
     }
 }
