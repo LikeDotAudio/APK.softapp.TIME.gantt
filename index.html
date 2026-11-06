@@ -77,6 +77,9 @@
                         <button onclick="window.app.saveFileAs()">💾 Save As...</button>
                         <button id="menu-fork" onclick="window.app.forkToSandbox()">🍴 Fork to sandbox</button>
                         <hr style="border:none; border-top:1px solid #444; margin:5px 0;">
+                        <button onclick="window.app.openModel()" title="A project .json, or an IFC model with an IfcWorkSchedule">🏗 Open Model…</button>
+                        <button onclick="window.app.saveModel()" title="The project .json AND its .ifc twin (IfcWorkSchedule of IfcTask), both or neither">🏗 Save Model (.json + .ifc)</button>
+                        <hr style="border:none; border-top:1px solid #444; margin:5px 0;">
                         <button onclick="window.app.importCSV()">📥 Import from CSV</button>
                         <button onclick="window.app.importBlob()">📋 Import BLOB</button>
                         <button onclick="window.app.exportCSV()">📤 Export to CSV</button>

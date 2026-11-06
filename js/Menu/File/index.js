@@ -9,3 +9,4 @@ export * from './importCSV.js';
 export * from './exportCSV.js';
 export * from './loadFromPath.js';
 export * from './importBlob.js';
+export * from './modelFile.js';
