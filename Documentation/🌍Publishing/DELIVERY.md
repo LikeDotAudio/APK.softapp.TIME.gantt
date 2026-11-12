@@ -43,5 +43,15 @@ validates every project against `project.schema.json`.
 - **WS-07 Brand accent from the token** — `vendor/apk-contracts/apk-tokens.css` vendored (root `vendor_contract_web.py`, held by the `webtokens` lane) and linked first in `index.html`; every `#f4902c` / `rgba(244,144,44,…)` in `css/` and `js/` replaced by `var(--apk-accent)` / `rgba(var(--apk-accent-rgb),…)`, and canvas/SVG/contrast uses read it through `js/utils/brand.js` `accentHex()` (getComputedStyle). Verified: both greps empty; `check_brand_colour.py` ok; `vendor_contract_web.py --check` ok; `npm test` 19/19; headless Chrome renders bars with the computed token colour.
 - **WB-05 (analog) Dev server on loopback** — already delivered above (`server.py` binds 127.0.0.1 unless `--host`; `kill_port` removed).
 
+## Delivered 2026-11-11 – 2026-11-12
+
+From this repository's own commits (the commit message is the record):
+
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (report.ts: LogLine + ProblemRecord, System/Problems family) (`01f8509`)
+- vendor/apk-softapp: re-vendored — every problem card is reported through the SDK (ROAD-3695 step 2) (`3140f8d`)
+- vendor: apk-contracts web bundle refreshed from contracts/generated/web (five report codes, ROAD-3695; unit-gate, ROAD-3684) (`e112f7a`)
+- a notice or log pane line is also an SDK LogLine through APKSoftapp.log (ROAD-3695 steps 7–8) (`d5b18af`)
+- re-vendor apk-contracts web bundle: contracts 2.4.0 retires APK.audio/Tests/{suite} (ROAD-3729) (`aca3ade`)
+
 ## Releases
 - **Released `2.0.0`, tag `v2.0.0`** (2026-11-01, ROAD-3452, the owner's V2) — no SDK pin; every manifest says 2.0.0; GitHub release `v2.0.0`.
