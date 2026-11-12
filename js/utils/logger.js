@@ -14,5 +14,12 @@ export function isLoggerEnabled() {
 export function log(fnName, action, details = {}) {
     if (isEnabled) {
         console.log(`[${fnName}] ${action}`, details);
+        // The console line's twin on the bus, for UTILITY.Log (ROAD-3695).
+        const S = typeof window !== 'undefined' ? window.APKSoftapp : null;
+        if (S && typeof S.log === 'function') {
+            let detail = '';
+            try { detail = JSON.stringify(details); } catch (e) { detail = String(details); }
+            S.log('debug', `[${fnName}] ${action}`, { app: fnName, detail: detail === '{}' ? '' : detail });
+        }
     }
 }
