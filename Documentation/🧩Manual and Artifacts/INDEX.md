@@ -9,5 +9,6 @@ How to use it and how it is built.
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | TIME.gantt architecture |
 | [INTERFACES.md](INTERFACES.md) | APK.softapp.TIME.gantt — interfaces and deployment |
+| [MANUAL.md](MANUAL.md) | GANTT manual |
 | [SMOKE.md](SMOKE.md) | Smoke test — TIME.gantt |
 <!-- /wiki:index -->
